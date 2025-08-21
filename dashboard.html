@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CyberGuard Landing Page</title>
+    <link rel="stylesheet" href="dashboard.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Happy+Monkey&family=Josefin+Sans:ital,wght@0,100..700;1,100..700&family=Libertinus+Mono&family=Orbitron:wght@400..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <div class="dashboard-container">
+      <button class="toggle-btn" onclick="toggleSidebar()">☰</button>
+      <aside class="sidebar hidden" id="sidebar">
+        <h2 class="logo">CYBERGUARD</h2>
+        <p class="subtitle">Online Platform</p>
+        <nav class="nav-menu">
+          <ul>
+            <li><a href="#">Dashboard</a></li>
+            <li><a href="#">Complete Module</a></li>
+            <li><a href="#">Practice Tools</a></li>
+            <li><a href="#">Final Assesment</a></li>
+            <li><a href="#">Help</a></li>
+            <li><a href="#">Logout</a></li>
+          </ul>
+        </nav>
+      </aside>
+      <!-- top bar -->
+      <main class="main-content">
+        <div class="topbar">
+          <div class="topbarInput">
+            <div class="inputContainer">
+              <input type="text" placeholder="Search..." />
+            </div>
+            <span><i class="fas fa-search"></i></span>
+          </div>
+          <div class="profile">
+            <p>Welcome Abiodun Adeola</p>
+            <small>Student</small>
+          </div>
+        </div>
+
+        <div class="course-selector">
+          <label for="courseDropdown">Course</label>
+          <select id="courseDropdown">
+            <option value="">All Courses</option>
+            <option value="phishing">Phishing 101</option>
+            <option value="network">Network Security</option>
+            <option value="Web-Attack">Web Attacks</option>
+            <option value="password">Password Cracking</option>
+            <option value="Social">Social Engineering</option>
+          </select>
+        </div>
+
+        <div class="learning-card">
+          <div class="course-card">
+            <img
+              src="https://th.bing.com/th/id/OIP.9vH_ltp4_sakVMe7DS6gzAHaE8?w=244&h=180&c=7&r=0&o=7&dpr=1.7&pid=1.7&rm=3"
+              alt="Phishing 101"
+            />
+            <h4>🛡️ Phishing 101</h4>
+            <p>Learn how attackers steal your data and how to stop them.</p>
+            <button onclick="window.location.href='phising101.html' ">
+              Start
+            </button>
+          </div>
+
+          <div class="course-card">
+            <img
+              src="https://th.bing.com/th/id/OIP.eCHQZh6yMq6BAz6PhkDuWAHaEB?w=314&h=180&c=7&r=0&o=7&dpr=1.7&pid=1.7&rm=3"
+              alt="network security image"
+            />
+            <h4>🌐 Network Security Basics</h4>
+            <p>
+              Understand firewalls, ports, protocols, and how to secure networks
+            </p>
+            <button onclick="window.location.href='networkSecurity.html'">
+              Start
+            </button>
+          </div>
+          <div class="course-card">
+            <img
+              src="https://th.bing.com/th/id/OIP.AVR_iOvUMguZAd7PR58UswHaEu?w=290&h=185&c=7&r=0&o=7&dpr=1.7&pid=1.7&rm=3"
+              alt="web attack"
+            />
+            <h4>💻 Web Attacks</h4>
+            <p>
+              Dive into SQL Injection, XSS, CSRF and how websites get hacked
+            </p>
+            <button onclick="window.location.href='webAttack.html'">
+              Start
+            </button>
+          </div>
+          <div class="course-card">
+            <img
+              src="https://th.bing.com/th/id/OIP.jWcjDmNY_nB91fxBLvUn0wHaEJ?w=279&h=180&c=7&r=0&o=7&dpr=1.7&pid=1.7&rm=3"
+              alt="Password Cracking"
+            />
+            <h4>🔐 Password Cracking</h4>
+            <p>Learn common password attack methods and how to defend</p>
+            <button onclick="window.location.href='passwordCracking.html'">
+              Start
+            </button>
+          </div>
+          <div class="course-card">
+            <img
+              src="https://th.bing.com/th/id/OIP.Lwk8GY-MCW4WzTuh2jmdJAHaDw?w=338&h=177&c=7&r=0&o=7&dpr=1.7&pid=1.7&rm=3"
+              alt="Social Engineering"
+            />
+            <h4>🧠 Social Engineering</h4>
+            <p>Understand how attackers manipulate human psychology</p>
+            <button onclick="window.location.href='socialEngr.html'">
+              Start
+            </button>
+          </div>
+          <div class="course-card">
+            <img
+              src="https://th.bing.com/th/id/OIP.0e68H4fSBCEdn6TgiRJUKQHaEK?w=296&h=180&c=7&r=0&o=7&dpr=1.7&pid=1.7&rm=3"
+              alt="malwear-card"
+            />
+            <h4>🦠 Malware Essentials</h4>
+            <p>Understand how attackers manipulate human psychology</p>
+            <button onclick="window.location.href='MalwareEssentials.html'">
+              Start
+            </button>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script>
+      function toggleSidebar() {
+        document.getElementById("sidebar").classList.toggle("collapsed");
+      }
+    </script>
+  </body>
+</html>

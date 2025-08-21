@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Social Engineering</title>
+    </head>
+
+    <style>
+         * {
+      padding: 0;
+      margin: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f5f7fa;
+      color: #1a1a1a;
+      line-height: 1.6;
+      padding: 20px;
+    }
+
+    header {
+      text-align: center;
+      background-color: #ffffff;
+      padding: 30px 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+      margin-bottom: 30px;
+    }
+
+    header h1 {
+      font-size: 2.5rem;
+      color: #10316b;
+      margin-bottom: 10px;
+    }
+
+    header p {
+      font-size: 1.1rem;
+      color: #555;
+      margin-bottom: 15px;
+    }
+
+    header img {
+      width: 100%;
+      max-height: 300px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    main {
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+    }
+
+    section {
+      background-color: #ffffff;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    section h2 {
+      font-size: 1.8rem;
+      color: #1f3a93;
+      margin-bottom: 15px;
+    }
+    section p {
+      font-size: 1rem;
+      color: #333;
+      margin-bottom: 15px;
+    }
+    ul {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    ul li {
+      margin-bottom: 30px;
+      border-left: 4px solid #1f3a93;
+      padding-left: 15px;
+      background-color: #f0f4f8;
+      border-radius: 6px;
+      padding: 15px;
+    }
+
+    ul li h2 {
+      font-size: 1.2rem;
+      color: #1a1a1a;
+      margin-bottom: 8px;
+    }
+
+    ul li p {
+      margin-bottom: 10px;
+    }
+
+    ul li img {
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+    }
+
+    iframe {
+      border-radius: 12px;
+      margin-top: 10px;
+      max-width: 100%;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+    /* quiz section */
+    #open-quiz {
+      display: flex;
+      margin: 30px auto;
+      padding: 12px 20px;
+      font-size: 1.1rem;
+      background-color: #10316b;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    #open-quiz:hover {
+      background-color: #1559b3;
+    }
+    .modal {
+      display: none;
+      justify-content: center;
+      align-items: center;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      z-index: 999;
+      padding: 40px 20px;
+      background-color: rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(8px);
+      z-index: 999;
+    }
+    .modal-content {
+      background: #fff;
+      width: 80%;
+      max-width: 600px;
+      max-height: 80vh;
+      overflow-y: auto;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+      position: relative;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      font-size: 24px;
+      font-weight: bold;
+      color: #aaa;
+      cursor: pointer;
+      z-index: 1000;
+    }
+
+    .close-btn:hover {
+      color: #000;
+    }
+    .quiz-question {
+      margin-bottom: 20px;
+    }
+
+    .quiz-option {
+      display: block;
+      width: 100%;
+      margin: 10px 0;
+      padding: 10px;
+      font-size: 1rem;
+      border: 2px solid #ccc;
+      background-color: #f0f4f8;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .quiz-option:hover {
+      background-color: #dbe9ff;
+    }
+
+    .quiz-option.correct {
+      background-color: #c8f7c5;
+      border-color: #27ae60;
+    }
+
+    .quiz-option.wrong {
+      background-color: #f7c5c5;
+      border-color: #e74c3c;
+    }
+
+    .quiz-feedback {
+      font-weight: bold;
+      margin-top: 10px;
+    }
+
+    /* Responsive design */
+    @media (max-width: 768px) {
+      header h1 {
+        font-size: 2rem;
+      }
+
+      section h2 {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+    <body>
+        <header>
+          <p>
+            <h1> What is Social Engineering</h1>
+            Social engineering attacks manipulate people into sharing information that they shouldn’t share, 
+            downloading software that they shouldn’t download, visiting websites they shouldn’t visit,
+            sending money to criminals or making other mistakes that compromise their personal or organizational security.
+            <img src="https://media.geeksforgeeks.org/wp-content/uploads/20250512151847757813/What-is--Social--Engineering_.webp" alt="Social-Engineer"/>
+           </p>
+        </header>
+           <main>
+             <section>
+                <p>Social Engineering is an umbrella term for multiple malicious activities done by cyber criminals over the internet through human interaction.
+                    It doesn't involve the use of technical hacking techniques. Attackers use psychology and manipulation to trick users into performing actions that could compromise with their security including downloading malicious files, revealing sensitive information, clicking on malicious links, make transactions to illegal sources etc. It includes range of attacks including Phishing, Baiting,
+                    Tailagting, Pretexting, Scareware etc. as they all exploit the human trust. Social engineering is often the first step of larger cyber attacks.
+                    <h2>Purpose of Social Engineering Attacks</h2>
+                        The purpose of social engineering attacks is typically to steal sensitive information, such as login credentials, credit card numbers, or personal information. Attackers can use this information for identity theft, financial fraud, or other malicious purposes. Another purpose of social engineering attacks is to gain unauthorized access to secure areas or systems.
+                        <iframe  width="100%"
+                        height="315"
+                        src="https://www.youtube.com/embed/RE5nmcD2O00?autoplay=1&mute=1&rel=0&controls=1"
+                        title="Youtube video player"
+                        frameborder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        allowfullscreen
+                            ></iframe>
+             </section>
+
+             <section>
+                     <h2>How do Social Engineering Attack Works? </h2>
+                        While social engineering attacks don't follow a fixed strategy, as attackers often adapt their tactics based on the victim, situation, and context, there are certain common elements that most social engineers employ. These key factors include:
+                    <ul>
+                            <li>
+                            <h2> 1. Planning and Research</h2>
+                            <p> Before launching a social engineering attack, the attacker spends time gathering information. This phase is critical to the success of the attack. The attacker may collect publicly available information about the target through:
+                                Social Media: Platforms like LinkedIn, Facebook, or Twitter can reveal personal details, job roles, contacts, and interests.
+                                Company Websites: Details about employees, company structure, and operational processes can be found here.
+                                Public Records: Information like employee directories, email addresses, and phone numbers can be found on company websites or government databases.
+                                This information helps the attacker craft a believable and tailored message, increasing the likelihood of success.</li>     
+                            </li>
+                       <li><h2> 2. Creating a Convincing Pretext</h2>
+                        The attacker develops a pretext, story designed to gain the trust of the victim. For example:
+
+                        Impersonation: attacker might pose as a company executive, technical support, or a trusted colleague to ask for sensitive information or access.
+                        Urgency or Pressure: The attacker may create a sense of urgency to pressure the victim into acting quickly, such as claiming that immediate action is needed to fix a system issue or resolve an account problem.
+                        Familiarity: Attackers often use personal information about the target to make their approach seem more genuine (e.g., referencing the target’s recent social media posts or common connections).
+                        The goal is to exploit the victim's natural tendency to trust familiar sources, especially in a work or personal context.</li>
+
+                        <li> <h2> 3.Engaging with the Victim</h2>
+                        After the pretext is established, the attacker engages with the victim. The attack may take different forms:
+
+                        Phishing Emails: The attacker sends an email that appears legitimate, asking the victim to click on a malicious link or open an infected attachment. The email often includes a request for login credentials, sensitive data, or other confidential information.
+                        Phone Calls (Vishing): The attacker calls the victim, pretending to be from IT support or a trusted institution, and asks the victim to provide personal or financial information.
+                        SMS Messages (Smishing): The attacker sends a text message that mimics a legitimate service, prompting the victim to click on a malicious link or provide confidential information.</li>
+
+
+                        <li> <h2>4. Exploiting the Trust</h2>
+                        Once the victim responds, the attacker exploits the trust established through the pretext. This could involve:
+
+                        Stealing Information: The attacker may gather sensitive data like login credentials, financial information, or personal identifiers.
+                        Gaining Unauthorized Access: The attacker may trick the victim into granting access to critical systems, networks, or databases, either by clicking on a link, downloading malware, or entering login credentials.
+                        Installing Malware: In some cases, the attacker may convince the victim to download malware disguised as legitimate software or documents, which could then be used to access the victim’s system or data remotely.</li>
+
+                        <li> <h2>5. Taking Advantage of the Information</h2>
+                        After successfully obtaining the desired information or access, the attacker can:
+
+                        Perform Financial Fraud: Using stolen credentials or sensitive data, the attacker can make unauthorized financial transactions.
+                        Access Sensitive Systems: The attacker may now have the ability to breach more secure areas of the organization, often leveraging compromised accounts to move laterally through the network.
+                        Install Ransomware: If the attacker has gained access to critical systems, they may deploy ransomware to demand payment for decryption.
+                        Sell Stolen Data: The attacker may sell sensitive information, such as personal records, intellectual property, or financial data, on the dark web.</li>
+                        </p>
+                    </ul> 
+                </section>
+            </main>
+            <button id="open-quiz">🧠 Take the Quiz</button>
+             <div id="quiz-modal" class="modal">
+      <div class="modal-content">
+        <span id="close-quiz" class="close-btn">&times;</span>
+        <h2>Phishing Quiz</h2>
+
+        <div class="quiz-question">
+          <p><strong>1. What is social Engineering?</strong></p>
+          <ul>
+            <li>
+              <button class="quiz-option" data-correct="false">
+                A sea fishing method
+              </button>
+            </li>
+            <li>
+              <button class="quiz-option" data-correct="true">
+                 manipulate people into sharing information that they shouldn’t share
+              </button>
+            </li>
+            <li>
+              <button class="quiz-option" data-correct="false">
+               risk Taking
+              </button>
+            </li>
+          </ul>
+          <p class="quiz-feedback"></p>
+        </div>
+
+        <div class="quiz-question">
+          <p><strong>2.Which phase of a social engineering attack involves gathering information from social media, company websites, and public records?</strong></p>
+          <ul>
+            <li>
+              <button class="quiz-option" data-correct="true">
+               Planning and Research
+              </button>
+            </li>
+            <li>
+              <button class="quiz-option" data-correct="false">
+                Exploiting the trust
+              </button>
+            </li>
+            <li>
+              <button class="quiz-option" data-correct="false">
+              Engaging with the victim
+              </button>
+            </li>
+          </ul>
+          <p class="quiz-feedback"></p>
+        </div>
+        <div class="quiz-question">
+          <p><strong>3.Which technique is commonly used by attackers to pressure a victim into acting quickly?</strong></p>
+          <ul>
+            <li>
+              <button class="quiz-option" data-correct="true">
+               Urgency or Pressure
+              </button>
+            </li>
+            <li>
+              <button class="quiz-option" data-correct="false">
+                Malware installation
+              </button>
+            </li>
+            <li>
+              <button class="quiz-option" data-correct="false">
+                Familiarity
+              </button>
+            </li>
+          </ul>
+          <p class="quiz-feedback"></p>
+        </div>
+      </div>
+    </div>
+        <script>
+            document
+                .getElementById("open-quiz")
+                .addEventListener("click", function () {
+                document.getElementById("quiz-modal").style.display = "flex";
+                });
+
+            document
+                .querySelector(".close-btn")
+                .addEventListener("click", function () {
+                document.getElementById("quiz-modal").style.display = "none";
+                });
+            document
+                .querySelector(".close-btn")
+                .addEventListener("click", function () {
+                document.getElementById("quiz-modal").style.display = "none";
+                });
+            document.querySelectorAll(".quiz-option").forEach((button) => {
+                button.addEventListener("click", function () {
+                const feedback = this.closest("ul").nextElementSibling;
+
+                if (this.getAttribute("data-correct") === "true") {
+                    feedback.textContent = "✅ Correct!";
+                    feedback.style.color = "green";
+                } else {
+                    feedback.textContent = "❌ Wrong!";
+                    feedback.style.color = "red";
+                }
+                });
+            });
+        </script>
+</body>
+</html>

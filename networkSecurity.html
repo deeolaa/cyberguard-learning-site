@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Neetwork Security</title>
+  </head>
+  <style>
+     * {
+      padding: 0;
+      margin: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f5f7fa;
+      color: #1a1a1a;
+      line-height: 1.6;
+      padding: 20px;
+    }
+    header {
+      text-align: center;
+      background-color: #ffffff;
+      padding: 30px 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+      margin-bottom: 30px;
+    }
+
+    header h1 {
+      font-size: 2.5rem;
+      color: #10316b;
+      margin-bottom: 10px;
+    }
+
+    header p {
+      font-size: 1.1rem;
+      color: #555;
+      margin-bottom: 15px;
+    }
+
+    header img {
+      width: 100%;
+      max-height: 300px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    main {
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+    }
+
+    section {
+      background-color: #ffffff;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    section h2 {
+      font-size: 1.8rem;
+      color: #1f3a93;
+      margin-bottom: 15px;
+    }
+    section p {
+      font-size: 1rem;
+      color: #333;
+      margin-bottom: 15px;
+    }
+    ul  li{
+      /* list-style: none; */
+      padding-left: 0;
+      
+    }
+c
+
+    iframe {
+      border-radius: 12px;
+      margin-top: 10px;
+      max-width: 100%;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+    /* quiz section */
+    #open-quiz {
+      display: flex;
+      margin: 30px auto;
+      padding: 12px 20px;
+      font-size: 1.1rem;
+      background-color: #10316b;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    #open-quiz:hover {
+      background-color: #1559b3;
+    }
+    .modal {
+      display: none;
+      justify-content: center;
+      align-items: center;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      z-index: 999;
+      padding: 40px 20px;
+      background-color: rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(8px);
+      z-index: 999;
+    }
+    .modal-content {
+      background: #fff;
+      width: 80%;
+      max-width: 600px;
+      max-height: 80vh;
+      overflow-y: auto;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+      position: relative;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      font-size: 24px;
+      font-weight: bold;
+      color: #aaa;
+      cursor: pointer;
+      z-index: 1000;
+    }
+
+    .close-btn:hover {
+      color: #000;
+    }
+    .quiz-question {
+      margin-bottom: 20px;
+    }
+
+    .quiz-option {
+      display: block;
+      width: 100%;
+      margin: 10px 0;
+      padding: 10px;
+      font-size: 1rem;
+      border: 2px solid #ccc;
+      background-color: #f0f4f8;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .quiz-option:hover {
+      background-color: #dbe9ff;
+    }
+
+    .quiz-option.correct {
+      background-color: #c8f7c5;
+      border-color: #27ae60;
+    }
+
+    .quiz-option.wrong {
+      background-color: #f7c5c5;
+      border-color: #e74c3c;
+    }
+
+    .quiz-feedback {
+      font-weight: bold;
+      margin-top: 10px;
+    }
+
+    /* Responsive design */
+    @media (max-width: 768px) {
+      header h1 {
+        font-size: 2rem;
+      }
+
+      section h2 {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+  <body>
+    <header>
+      <h1>What Network Security?</h1>
+      <p>
+        Network security is defined as the activity created to protect the
+        integrity of your network and data. Network security is the practice of
+        protecting a computer network from unauthorized access, misuse, or
+        attacks. It involves using tools, technologies, policies and procedures
+        to ensure the confidentiality, integrity, and availability of systems
+        and data within the network to ensure that data traveling over the
+        network is safe and secure, keeping sensitive information away from
+        hackers and other threats.
+      </p>
+      <img
+        src="https://tse3.mm.bing.net/th/id/OIP.IKWd_I-HjToVOH5JPm_REgHaHB?rs=1&pid=ImgDetMain&o=7&rm=3"
+        alt="networkSecurity-img"
+      />
+    </header>
+    <main>
+      <section>
+        <p>
+          <h2>How does network Security work?</h2>
+          Digital acceleration paved the way for
+          business efficiencies, cost reductions, and productivity improvements.
+          Yet, it has also led to an expanded attack surface across the growing
+          network edge. From local area networks (LAN) and wide area networks
+          (WAN) to the Internet of Things (IoT) and cloud computing, each new
+          deployment results in another potential vulnerability. Worse yet,
+          increasingly sophisticated cybercriminals are exploiting network
+          vulnerabilities at an alarming rate. Malware, ransomware, distributed
+          denial-of-service (DDoS) attacks, and countless other threats are
+          challenging IT teams to fortify their defenses.
+        </p>
+        <iframe
+          width="100%"
+          height="315"src="https://www.youtube.com/embed/sHd8hqDzAhM?autoplay=1&mute=1&rel=0&controls=1"
+          
+          title="Youtube video player"
+          frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen
+        ></iframe>
+      </section>
+      <section>
+           <h3> Advantages of Network Security</h3>
+           <ul>
+                <li>Network security provides protection against external threats like malware and hackers.</li>
+                <li>It can improve the performance and reliability of a network by preventing bottlenecks and ensuring that resources are allocated appropriately.</li>
+                <li>Network security measures can help organizations meet regulatory compliance requirements.</li>
+                </ul>
+                <h3>Disadvantages of Network Security</h3>
+                <ul>
+                <li>Network security can be expensive to implement and maintain.</li>
+                <li>It can be complex to configure and manage, requiring specialized knowledge and skills.</li>
+                <li>Network security measures can sometimes slow down network performance or cause compatibility issues with other applications.</li>
+            </ul>
+        
+      </section>
+    </main>
+
+    <button id="open-quiz">🧠 Take the Quiz</button>
+    <div id="quiz-modal" class="modal">
+      <div class="modal-content">
+        <span id="close-quiz" class="close-btn">&times;</span>
+        <h2>Network Security Quiz</h2>
+
+        <div class="quiz-question">
+          <p><strong>1. Which of the following is not an advantage of network security?</strong></p>
+          <ul>
+            <li>
+              <button class="quiz-option" data-correct="false">
+               Protects against malware and hackers
+              </button>
+            </li>
+            <li>
+              <button class="quiz-option" data-correct="true">
+                Helps meet compliance requirements
+              </button>
+            </li>
+            <li>
+              <button class="quiz-option" data-correct="true">
+                Increases network vulnerabilities
+              </button>
+            </li>
+          </ul>
+          <p class="quiz-feedback"></p>
+        </div>
+
+        <div class="quiz-question">
+          <p><strong>2. Network security ensures the __________ of data traveling over the network.</strong></p>
+          <ul>
+            <li>
+              <button class="quiz-option" data-correct="true">
+               Confidentiality, integrity, and availability
+              </button>
+            </li>
+            <li>
+              <button class="quiz-option" data-correct="false">
+                 Cost reduction and marketing
+              </button>
+            </li>
+            <li>
+              <button class="quiz-option" data-correct="false">
+                Unlimited network speed
+              </button>
+            </li>
+          </ul>
+          <p class="quiz-feedback"></p>
+        </div>
+        <div class="quiz-question">
+          <p><strong>3. One disadvantage of network security is that it can be __________.</strong></p>
+          <ul>
+            <li>
+              <button class="quiz-option" data-correct="false">
+                Easy to configure
+              </button>
+            </li>
+            <li>
+              <button class="quiz-option" data-correct="true">
+                Expensive to maintain
+              </button>
+            </li>
+            <li>
+              <button class="quiz-option" data-correct="false">
+                Unnecessary for small networks
+              </button>
+            </li>
+          </ul>
+          <p class="quiz-feedback"></p>
+        </div>
+      </div>
+    </div>
+    <script>
+      document
+        .getElementById("open-quiz")
+        .addEventListener("click", function () {
+          document.getElementById("quiz-modal").style.display = "flex";
+        });
+
+      document
+        .querySelector(".close-btn")
+        .addEventListener("click", function () {
+          document.getElementById("quiz-modal").style.display = "none";
+        });
+
+        document
+        .querySelector(".close-btn")
+        .addEventListener("click", function () {
+          document.getElementById("quiz-modal").style.display = "none";
+        });
+            document.querySelectorAll(".quiz-option").forEach(button => {
+           button.addEventListener("click", function () {
+            const feedback = this.closest("ul").nextElementSibling; 
+            
+            if (this.getAttribute("data-correct") === "true") {
+                feedback.textContent = "✅ Correct!";
+                feedback.style.color = "green";
+            } else {
+                feedback.textContent = "❌ Wrong!";
+                feedback.style.color = "red";
+            }
+           });
+        });
+    </script>
+  </body>
+</html>

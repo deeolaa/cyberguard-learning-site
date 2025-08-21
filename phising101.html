@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Phishing-101</title>
+  </head>
+  <style>
+    * {
+      padding: 0;
+      margin: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f5f7fa;
+      color: #1a1a1a;
+      line-height: 1.6;
+      padding: 20px;
+    }
+
+    header {
+      text-align: center;
+      background-color: #ffffff;
+      padding: 30px 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+      margin-bottom: 30px;
+    }
+
+    header h1 {
+      font-size: 2.5rem;
+      color: #10316b;
+      margin-bottom: 10px;
+    }
+
+    header p {
+      font-size: 1.1rem;
+      color: #555;
+      margin-bottom: 15px;
+    }
+
+    header img {
+      width: 100%;
+      max-height: 300px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    main {
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+    }
+
+    section {
+      background-color: #ffffff;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    section h2 {
+      font-size: 1.8rem;
+      color: #1f3a93;
+      margin-bottom: 15px;
+    }
+    section p {
+      font-size: 1rem;
+      color: #333;
+      margin-bottom: 15px;
+    }
+    ul {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    ul li {
+      margin-bottom: 30px;
+      border-left: 4px solid #1f3a93;
+      padding-left: 15px;
+      background-color: #f0f4f8;
+      border-radius: 6px;
+      padding: 15px;
+    }
+
+    ul li h2 {
+      font-size: 1.2rem;
+      color: #1a1a1a;
+      margin-bottom: 8px;
+    }
+
+    ul li p {
+      margin-bottom: 10px;
+    }
+
+    ul li img {
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+    }
+
+    iframe {
+      border-radius: 12px;
+      margin-top: 10px;
+      max-width: 100%;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+    /* quiz section */
+    #open-quiz {
+      display: flex;
+      margin: 30px auto;
+      padding: 12px 20px;
+      font-size: 1.1rem;
+      background-color: #10316b;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    #open-quiz:hover {
+      background-color: #1559b3;
+    }
+    .modal {
+      display: none;
+      justify-content: center;
+      align-items: center;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      z-index: 999;
+      padding: 40px 20px;
+      background-color: rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(8px);
+      z-index: 999;
+    }
+    .modal-content {
+      background: #fff;
+      width: 80%;
+      max-width: 600px;
+      max-height: 80vh;
+      overflow-y: auto;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+      position: relative;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      font-size: 24px;
+      font-weight: bold;
+      color: #aaa;
+      cursor: pointer;
+      z-index: 1000;
+    }
+
+    .close-btn:hover {
+      color: #000;
+    }
+    .quiz-question {
+      margin-bottom: 20px;
+    }
+
+    .quiz-option {
+      display: block;
+      width: 100%;
+      margin: 10px 0;
+      padding: 10px;
+      font-size: 1rem;
+      border: 2px solid #ccc;
+      background-color: #f0f4f8;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .quiz-option:hover {
+      background-color: #dbe9ff;
+    }
+
+    .quiz-option.correct {
+      background-color: #c8f7c5;
+      border-color: #27ae60;
+    }
+
+    .quiz-option.wrong {
+      background-color: #f7c5c5;
+      border-color: #e74c3c;
+    }
+
+    .quiz-feedback {
+      font-weight: bold;
+      margin-top: 10px;
+    }
+
+    /* Responsive design */
+    @media (max-width: 768px) {
+      header h1 {
+        font-size: 2rem;
+      }
+
+      section h2 {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+
+  <body>
+    <header>
+      <h1>🛡️ Phishing 101</h1>
+      <p>Understanding how phishing works and how to protect yourself.</p>
+      <img
+        src="https://www.ibm.com/content/dam/connectedassets-adobe-cms/worldwide-content/stock-assets/getty/image/photography/9d/91/ew8a5175.component.crop-2by1-l.ts=1752083340890.jpg/content/adobe-cms/us/en/think/topics/phishing/jcr:content/root/leadspace_container/leadspace_article"
+        alt="phishing-img"
+      />
+    </header>
+
+    <main>
+      <section>
+        <h2>What is Phising?</h2>
+
+        <p>
+          Phishing is a cybercrime in which a target or targets are contacted by
+          email, telephone or text message by someone posing as a legitimate
+          institution to lure individuals into providing sensitive data such as
+          personally identifiable information, banking and credit card details,
+          and passwords. The first phishing lawsuit was filed in 2004 against a
+          Californian teenager who created the imitation of the website “America
+          Online”. With this fake website, he was able to gain sensitive
+          information from users and access the credit card details to withdraw
+          money from their accounts. Other than email and website phishing,
+          there’s also 'vishing' (voice phishing), 'smishing' (SMS Phishing) and
+          several other phishing techniques cybercriminals are constantly coming
+          up with.
+        </p>
+        <iframe
+          width="100%"
+          height="315"
+          src="https://www.youtube.com/embed/XBkzBrXlle0?autoplay=1&mute=1&rel=0&controls=1"
+          title="Youtube video player"
+          frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen
+        ></iframe>
+      </section>
+
+      <section>
+        <h2>📬 Common Types of Phishing</h2>
+        <ul>
+          <li>
+            <h2>Email Phishing</h2>
+            <p>
+              The most Common type. Email phishing is when a cyberattacker sends
+              you an email pretending to be someone else in hopes that you’ll
+              reply with the information they requested. Once you’ve given the
+              attacker what they want, they may use your information for
+              criminal activities or even sell your information on the dark web.
+            </p>
+          </li>
+          <li>
+            <h2>Social engineering</h2>
+            <p>
+              Social engineering is a broad term that describes phishing tactics
+              used to manipulate people into giving up private information. To
+              make these scams more effective, scammers often research the
+              person they are trying to scam and use that information to their
+              advantage.<br />
+              For example, a cybercriminal may contact you from a random number
+              claiming to be one of your friends in desperate need of help.
+            </p>
+          </li>
+          <li>
+            <h2>Angler phishing</h2>
+            <p>
+              Angler phishing is a type of phishing attack in which a
+              cyberattacker pretends to be a customer service agent on social
+              media. In addition to trying to steal your personal information,
+              these cybercriminals may also try to infect your device with
+              malware. Some angler phishing examples may include a Twitter
+              account pretending to be a customer service agent for a company
+              like American Airlines. Unlike the official American Airlines
+              support account, an angler phisher’s account will not be verified.
+            </p>
+          </li>
+          <li>
+            <h2>Evil twin phishing</h2>
+            <p>
+              Evil twin phishing is a cyberattack designed to steal your
+              information using a fake Wi-Fi network. If you join a
+              cybercriminal’s malicious network, they can monitor your web
+              traffic and capture any login credentials you use while connected.
+              An example of this would be joining a fake Wi-Fi hotspot that is
+              impersonating a public Wi-Fi connection.
+            </p>
+          </li>
+          <li>
+            <h2>Smishing</h2>
+            <p>
+              Smishing is the word that describes phishing over short message
+              services (SMS). Similar to phishing emails, these phishing text
+              messages usually use social engineering tactics and contain
+              malicious links. An example of this is receiving a text message
+              from a random number informing you that you’ve won a contest or
+              gift card.
+            </p>
+          </li>
+        </ul>
+      </section>
+    </main>
+    <!-- Quiz section -->
+    <button id="open-quiz">🧠 Take the Quiz</button>
+
+    <div id="quiz-modal" class="modal">
+      <div class="modal-content">
+        <span id="close-quiz" class="close-btn">&times;</span>
+        <h2>Phishing Quiz</h2>
+
+        <div class="quiz-question">
+          <p><strong>1. What is phishing?</strong></p>
+          <ul>
+            <li>
+              <button class="quiz-option" data-correct="false">
+                A sea fishing method
+              </button>
+            </li>
+            <li>
+              <button class="quiz-option" data-correct="true">
+                A cybercrime trick to steal info
+              </button>
+            </li>
+            <li>
+              <button class="quiz-option" data-correct="false">
+                An online food delivery service
+              </button>
+            </li>
+          </ul>
+          <p class="quiz-feedback"></p>
+        </div>
+
+        <div class="quiz-question">
+          <p><strong>2. What is smishing?</strong></p>
+          <ul>
+            <li>
+              <button class="quiz-option" data-correct="true">
+                Phishing via SMS
+              </button>
+            </li>
+            <li>
+              <button class="quiz-option" data-correct="false">
+                Phishing on Snapchat
+              </button>
+            </li>
+            <li>
+              <button class="quiz-option" data-correct="false">
+                Phishing through email only
+              </button>
+            </li>
+          </ul>
+          <p class="quiz-feedback"></p>
+        </div>
+        <div class="quiz-question">
+          <p><strong>3. What is Angler phising?</strong></p>
+          <ul>
+            <li>
+              <button class="quiz-option" data-correct="true">
+                Manipulating people into giving up informations
+              </button>
+            </li>
+            <li>
+              <button class="quiz-option" data-correct="false">
+                Pretending to be someone or customer agent
+              </button>
+            </li>
+            <li>
+              <button class="quiz-option" data-correct="false">
+                Stealing personal information
+              </button>
+            </li>
+          </ul>
+          <p class="quiz-feedback"></p>
+        </div>
+      </div>
+    </div>
+    <script>
+      document
+        .getElementById("open-quiz")
+        .addEventListener("click", function () {
+          document.getElementById("quiz-modal").style.display = "flex";
+        });
+
+      document
+        .querySelector(".close-btn")
+        .addEventListener("click", function () {
+          document.getElementById("quiz-modal").style.display = "none";
+        });
+      document
+        .querySelector(".close-btn")
+        .addEventListener("click", function () {
+          document.getElementById("quiz-modal").style.display = "none";
+        });
+      document.querySelectorAll(".quiz-option").forEach((button) => {
+        button.addEventListener("click", function () {
+          const feedback = this.closest("ul").nextElementSibling;
+
+          if (this.getAttribute("data-correct") === "true") {
+            feedback.textContent = "✅ Correct!";
+            feedback.style.color = "green";
+          } else {
+            feedback.textContent = "❌ Wrong!";
+            feedback.style.color = "red";
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

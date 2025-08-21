@@ -1,0 +1,204 @@
+:root{
+    --base-clr:#9ca4ae;
+    --line-clr:#42434a;
+    --hover-clr: #222533;
+    --text-clr:#1e1e1e;
+    --accent-clr:#00c98d;
+    --secondary-text-clr:#b0b3c1;
+}
+*{
+    padding: 0;
+    margin:0;
+}
+html{
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.5rem;
+}
+body{
+    min-height: 100vh;
+    background-color:var(--base-clr) ;
+    color: var(--text-clr);
+    display: grid;
+    grid-template-columns: auto 1fr;
+}
+
+.toggle-btn {
+    position:sticky;
+    top: 15px;
+    left: 15px;
+    background: #1e2a78;
+    color: white;
+    border: none;
+    font-size: 20px;
+    padding: 8px 12px;
+    cursor: pointer;
+    border-radius: 5px;
+    z-index: 1000;
+}
+
+.toggle-btn:hover {
+    background: #2a3b9a;
+}
+.sidebar{
+    box-sizing: border-box;
+    height: 100vh;
+    background-color: #0f034a;
+    color: white;
+    width: 250px;
+    padding: 5px 1em;
+    border-color: var(--base-clr);
+    border-right: 1px solid var(--line-clr);
+    position: fixed;
+    /* float: left; */
+    left: 0;
+    top: 0;
+    transition: transform 0.3s ease;
+}
+ .sidebar.hidden {
+     transform: translateX(-100%);
+ }
+.nav-menu ul{
+    list-style: none;
+    /* display: block; */
+    margin: 0;
+    padding: 0;
+    color: white;
+}
+.nav-menu ul li {
+    margin: 15px 0;
+}
+.nav-menu ul li a {
+    text-decoration: none;
+    display: block;
+    margin: 15px 0;
+    color: white;
+}
+.main-content{
+    margin-left: 260px;
+    padding: 26px;
+    width: 100%;
+}
+.topbar{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-direction: row;
+    
+}
+.topbarInput {
+    display: flex;
+    align-items: center;
+    justify-items: center;
+    flex-direction: row;
+    border-radius: 20px;
+    background-color: #fff;
+    width: 250px;
+    padding-top: 3px;
+    padding-bottom: 3px;
+}
+.topbarInput .inputContainer{
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    /* padding: 10px; */
+}
+.topbarInput .inputContainer input{
+outline: none;
+ border: none;
+ background-color: #fff;
+width: 200px;
+height: 30px;
+padding-left: 20px;
+margin-right: 3px;
+border-bottom-left-radius: 20px;
+border-top-left-radius: 20px;
+}
+.topbar .topbarInput span{
+    position: relative;
+    right: 0;
+    left: 0;
+    /* padding: 5px;
+    margin: 7px; */
+    align-items: center ;
+    justify-self: flex-end;
+ }
+.course-selector {
+     margin-bottom: 1.5rem;
+}
+
+.course-selector label {
+    margin-right: 1rem;
+    font-weight: 600;
+    font-weight: bold;
+    font-size: 1.2em;
+}
+
+#courseDropdown {
+    padding: 0.5rem;
+    border-radius: 1rem;
+    background-color:var(--accent-clr);
+    color: var(--text-clr);
+    text-align: center;
+    appearance: none;
+    background-image: url('data:image/svg+xml;charset=US-ASCII,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23000" class="bi bi-caret-down-fill" viewBox="0 0 16 16"><path d="M7.247 11.14l-4.796-5.481c-.566-.647-.106-1.659.753-1.659h9.592c.86 0 1.319 1.012.753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z"/></svg>');
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+   
+}
+.learning-card img{
+    width: 19rem;
+    height: 6.25rem;
+    border-radius: 0.75rem;
+    object-fit: cover;
+}
+.learning-card{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+.course-card{
+    background-color: #fff;
+    border-radius: 15px;
+    padding: 1.1rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    text-align: left;
+    max-width: 300px;
+    transition: transform 0.3s ease;
+}
+.course-card img {
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    margin-bottom: 1rem;
+}
+.course-card:hover {
+    transform: translateY(-5px);
+}
+
+.course-card h4 {
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+    color: #0f034a;
+}
+
+.course-card p {
+    font-size: 0.95rem;
+    color: #444;
+    margin-bottom: 1rem;
+}
+
+.course-card button { 
+    background-color: #0f034a;
+    color: #fff;
+    padding: 0.5rem 1.2rem;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background-color 0.3s ease;
+}
+.course-card button:hover {
+    background-color: #1e1e6f;
+}
